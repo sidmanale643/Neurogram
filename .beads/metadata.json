@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "neurogram",
+  "project_id": "6298e91b-879c-47b9-821f-f32f706f0b16"
+}
