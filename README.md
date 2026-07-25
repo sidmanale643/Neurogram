@@ -16,7 +16,6 @@ optional adapters over the same Python SDK.
 Requirements: Python 3.11 or newer and [UV](https://docs.astral.sh/uv/).
 
 ```bash
-cd python
 uv sync --extra cli
 uv run atlas --help
 ```
@@ -24,7 +23,6 @@ uv run atlas --help
 The SDK runs without a server, frontend, worker, or Node process:
 
 ```bash
-cd python
 uv run python -c "from atlas_memory import Atlas; print(Atlas().list())"
 ```
 
@@ -33,7 +31,7 @@ memories. Read-only SQLite and FTS operations do not require a provider key.
 
 ## Optional adapters
 
-Install only the extras you need from `python/`:
+Install only the extras you need:
 
 ```bash
 uv sync --extra server             # FastAPI HTTP service
@@ -46,7 +44,6 @@ uv sync --extra local-embeddings   # local Transformers embeddings
 Start the supported HTTP service with:
 
 ```bash
-cd python
 uv run --extra server atlas-server
 ```
 
@@ -70,7 +67,6 @@ not at `http://localhost:3001`. Build the static app with `npm run build:web`.
 ### CLI, workers, and MCP
 
 ```bash
-cd python
 uv run --extra cli atlas list --limit 20
 uv run --extra lancedb --extra local-embeddings atlas-worker vector --once
 uv run --extra mcp atlas-mcp
@@ -82,8 +78,7 @@ The MCP server keeps protocol output on stdout and diagnostics on stderr.
 
 SQLite is the source of truth. By default, `ENGRAM_DB_PATH` is `./engram.db`.
 When vector search is enabled, preserve its `LANCEDB_PATH` directory alongside
-the SQLite database. See [the Python package guide](python/README.md) for SDK
-usage, storage, provider, deployment, backup, and vector-rebuild details.
+the SQLite database. The Python package source lives in `src/atlas_memory/`.
 
 ## Deployment model
 
