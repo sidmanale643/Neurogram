@@ -1,7 +1,7 @@
 {
-  "name": "atlas-mcp",
+  "name": "neurogram",
   "version": "0.1.1",
-  "description": "Brain-inspired semantic memory system and MCP server",
+  "description": "Development tooling for Atlas's optional static React frontend",
   "author": "sidmanale",
   "license": "MIT",
   "repository": {
@@ -9,47 +9,12 @@
     "url": "git+https://github.com/sidmanale643/Atlas.git"
   },
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
-  "files": [
-    "src/",
-    "public/",
-    "scripts/sync-memory-vectors.js",
-    ".env.example"
-  ],
-  "bin": {
-    "atlas": "src/cli.js",
-    "atlas-mcp": "src/mcp-server.js"
-  },
+  "private": true,
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
     "dev:web": "vite",
-    "build:web": "vite build",
-    "build:brain-atlas": "node scripts/build-brain-atlas.js",
-    "mcp": "node src/mcp-server.js",
-    "cli": "node src/cli.js",
-    "qdrant:sync": "node scripts/sync-memory-vectors.js",
-    "worker:cognitive": "node src/run-cognitive-worker.js",
-    "worker:vector": "node src/run-vector-worker.js",
-    "worker:ingestion": "node src/run-ingestion-worker.js",
-    "audit": "node src/audit.js",
-    "eval:v3": "node scripts/evaluate-extraction-v3.js",
-    "test": "node --test tests/*.test.js"
+    "build:web": "vite build"
   },
-  "dependencies": {
-    "@huggingface/transformers": "^4.2.0",
-    "@lancedb/lancedb": "^0.30.0",
-    "@modelcontextprotocol/sdk": "^1.29.0",
-    "@qdrant/js-client-rest": "^1.18.0",
-    "@supabase/supabase-js": "^2.108.1",
-    "apache-arrow": "^18.1.0",
-    "better-sqlite3": "^12.10.0",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "zod": "^4.4.3"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@gltf-transform/core": "^4.4.0",
     "@gltf-transform/extensions": "^4.4.0",
@@ -65,9 +30,9 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0",
-    "supabase": "2.107.0",
     "three": "^0.177.0",
     "typescript": "^5.6.3",
     "vite": "^5.4.11"
   }
 }
+
