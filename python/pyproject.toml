@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "atlas-memory"
+version = "0.1.0"
+description = "Brain-inspired semantic memory framework"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "pydantic>=2.6",
+]
+
+[project.urls]
+Repository = "https://github.com/sidmanale643/Neurogram"
+Issues = "https://github.com/sidmanale643/Neurogram/issues"
+
+[project.optional-dependencies]
+server = ["fastapi", "uvicorn"]
+cli = ["typer"]
+lancedb = ["lancedb>=0.30", "pyarrow>=16"]
+local-embeddings = ["torch>=2.2", "transformers>=4.41"]
+mcp = ["mcp"]
+brain = []
+all = [
+  "fastapi",
+  "uvicorn",
+  "typer",
+  "lancedb>=0.30",
+  "pyarrow>=16",
+  "torch>=2.2",
+  "transformers>=4.41",
+  "mcp",
+]
+
+[project.scripts]
+atlas = "atlas_memory.cli.entrypoint:main"
+atlas-mcp = "atlas_memory.mcp.server:main"
+atlas-server = "atlas_memory.server.app:main"
+atlas-worker = "atlas_memory.workers.main:main"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/atlas_memory"]
