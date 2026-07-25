@@ -22,3 +22,12 @@ tests/
 *.db
 .beads-credential-key
 .beads/proxieddb/
+
+# Local Python development artifacts
+python/.venv/
+python/**/__pycache__/
+python/engram.db
+python/engram.db-shm
+python/engram.db-wal
+python/lancedb/
+python/dist/
