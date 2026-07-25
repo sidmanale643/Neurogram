@@ -4,6 +4,7 @@ import { fileURLToPath } from "url";
 import { dirname, resolve } from "path";
 
 const root = dirname(fileURLToPath(import.meta.url));
+const apiTarget = process.env.ATLAS_API_URL || "http://localhost:3001";
 
 // The 3D brain (web/src/viz/brain/*) is copied verbatim from the legacy app and
 // still imports Three.js addons via the CDN-style "three/addons/" specifier.
@@ -23,9 +24,9 @@ export default defineConfig({
   server: {
     port: 5174,
     proxy: {
-      "/api": "http://localhost:3001",
-      "/assets": "http://localhost:3001",
-      "/fonts": "http://localhost:3001",
+      "/api": { target: apiTarget, changeOrigin: true },
+      "/assets": { target: apiTarget, changeOrigin: true },
+      "/fonts": { target: apiTarget, changeOrigin: true },
     },
   },
 });

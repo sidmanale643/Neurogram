@@ -5,7 +5,7 @@ export type EntityKind =
   | "concept"
   | "organization";
 
-export type MemorySource = "ui" | "mcp";
+export type MemorySource = "ui" | "cli" | "import";
 
 export interface Entity {
   id: number;

@@ -902,9 +902,14 @@ function setHoveredRegion(region) {
 }
 
 function selectRegion(region) {
-  const state = memoryNodeState.get(selectedMemoryId);
+  const activeMemoryId = getActiveMemoryId();
+  const state = memoryNodeState.get(activeMemoryId);
   if (!state?.activations.some((activation) => activation.region === region)) {
     return;
+  }
+
+  if (activeMemoryId !== selectedMemoryId) {
+    selectMemory(activeMemoryId, { focusCamera: false });
   }
 
   selectedRegion = region;
@@ -1358,7 +1363,7 @@ function getRelatedMemoryMetadata(link) {
   if (link.semanticSimilarity != null) {
     parts.push(`${formatPercent(link.semanticSimilarity)} semantic similarity`);
   }
-  parts.push(link.memory.source === "mcp" ? "Agent memory" : "User memory");
+  parts.push(link.memory.source === "ui" ? "User memory" : `${link.memory.source} memory`);
   return parts.join(" / ");
 }
 
@@ -1475,7 +1480,7 @@ function renderEntityDetail() {
     label.textContent = memory.summary || memory.text;
     const meta = document.createElement("span");
     meta.textContent = visible
-      ? `${memory.source === "mcp" ? "Agent" : "User"} memory`
+      ? `${memory.source === "ui" ? "User" : memory.source} memory`
       : "Hidden by current filters";
     button.append(label, meta);
     button.addEventListener("click", () => selectMemory(memory.id));
@@ -1687,7 +1692,7 @@ function renderRegionExplanation(memory) {
     heading.className = "activation-heading";
     heading.setAttribute(
       "aria-label",
-      `Focus ${anchor.label}, ${formatPercent(weight)} relative activation`,
+      `Focus ${anchor.label}, ${formatPercent(weight)} activation`,
     );
     heading.addEventListener("focus", () => setHoveredRegion(region));
     heading.addEventListener("blur", () => setHoveredRegion(null));
@@ -3384,7 +3389,7 @@ function renderBrainModel() {
       return;
     }
 
-    const activeMarkerTargets = selectedMemoryId
+    const activeMarkerTargets = getActiveMemoryId()
       ? anatomicalBrainRenderer?.getRegionHitTargets() || []
       : [];
     const [regionHit] = raycaster.intersectObjects(activeMarkerTargets, false);
@@ -3397,6 +3402,7 @@ function renderBrainModel() {
 
     setHoveredMemory(null);
     setHoveredRegion(null);
+    brainCanvas.style.cursor = "default";
   });
 
   brainCanvas.addEventListener("pointerdown", (event) => {
@@ -3436,7 +3442,7 @@ function renderBrainModel() {
       return;
     }
 
-    const activeMarkerTargets = selectedMemoryId
+    const activeMarkerTargets = getActiveMemoryId()
       ? anatomicalBrainRenderer?.getRegionHitTargets() || []
       : [];
     const [regionHit] = raycaster.intersectObjects(activeMarkerTargets, false);

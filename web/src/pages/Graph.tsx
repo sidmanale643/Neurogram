@@ -375,7 +375,7 @@ function DetailPanel({
           ) : null}
           <DetailField label="Source">
             <p className={styles.detailText}>
-              {node.source === "mcp" ? "Agent" : "User"}
+              {node.source === "ui" ? "User" : node.source}
             </p>
           </DetailField>
           <DetailField label="Salience">

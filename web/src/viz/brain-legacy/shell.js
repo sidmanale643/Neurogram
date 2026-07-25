@@ -183,7 +183,7 @@ function createLegacyShellMaterial(regionData, modelCenter) {
           legacyFocusStrength
         );
         float legacyColorMix = clamp(
-          legacyHueStrength * 1.15 + legacyFocusStrength * 0.22,
+          legacyHueStrength * 1.15 + legacyFocusStrength * 0.5,
           0.0,
           0.97
         );
@@ -199,7 +199,7 @@ function createLegacyShellMaterial(regionData, modelCenter) {
         outgoingLight += vec3(0.24, 0.27, 0.28) * legacyRim * 0.3;
         outgoingLight += legacyRegionColor * (
           legacyActivationStrength * 0.48
-          + legacyFocusStrength * (0.28 + legacyRim * 0.9)
+          + legacyFocusStrength * (0.48 + legacyRim * 1.25)
         );
         #include <output_fragment>`,
       );
@@ -275,7 +275,7 @@ export function applyLegacyShell(model, regionData) {
       const weight = THREE.MathUtils.clamp(Number(activation.weight) || 0, 0, 1);
       const focused = activation.region === focusedRegion;
       state.weights[index] = weight;
-      state.emphasis[index] = focusedRegion && !focused ? 0.58 : 1;
+      state.emphasis[index] = focusedRegion && !focused ? 0.38 : 1;
       state.focus[index] = focused ? 1 : 0;
     }
   }

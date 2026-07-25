@@ -148,7 +148,6 @@ export default function HowItWorks() {
         <nav className={shell.topnav} aria-label="Primary">
           <motion.a href="/" variants={fadeUp}>Home</motion.a>
           <motion.a href="/#science" variants={fadeUp}>Science</motion.a>
-          <motion.a href="/#mcp" variants={fadeUp}>Connect</motion.a>
           <motion.a
             href="https://github.com/sidmanale643/Atlas"
             target="_blank"

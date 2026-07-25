@@ -181,7 +181,7 @@ export default function Catalog({ view }: { view: "memories" | "entities" }) {
         : "";
     }
     const source = searchParams.get("source");
-    return source === "ui" || source === "mcp" ? `source:${source}` : "";
+    return source === "ui" || source === "cli" || source === "import" ? `source:${source}` : "";
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view, searchParams]);
 
@@ -650,7 +650,8 @@ export default function Catalog({ view }: { view: "memories" | "entities" }) {
               {view === "memories" ? (
                 <>
                   <option value="source:ui">User</option>
-                  <option value="source:mcp">Agent</option>
+                  <option value="source:cli">CLI</option>
+                  <option value="source:import">Import</option>
                 </>
               ) : (
                 ENTITY_KINDS.map((kind) => (
@@ -890,7 +891,7 @@ export default function Catalog({ view }: { view: "memories" | "entities" }) {
               <span className={styles.muted}>0</span>
             )}
           </td>
-          <td>{memory.source === "mcp" ? "Agent" : "User"}</td>
+          <td>{memory.source === "ui" ? "User" : memory.source}</td>
           <td>{formatPercent(memory.confidence)}</td>
           <td>{formatDate(memory.created_at)}</td>
           <td>{renderExpandCell(memory.id, memory.title)}</td>
@@ -1030,7 +1031,7 @@ export default function Catalog({ view }: { view: "memories" | "entities" }) {
         <section className={styles.corePanel}>
           <div className={styles.coreHeading}>
             <span className={styles.coreLabel}>Core memory</span>
-            <span className={styles.sourceBadge}>{memory.source === "mcp" ? "Agent" : "User"}</span>
+            <span className={styles.sourceBadge}>{memory.source === "ui" ? "User" : memory.source}</span>
           </div>
           <p className={styles.rawMemory}>{memory.raw_text || "Not available"}</p>
           <div className={styles.summaryBlock}>

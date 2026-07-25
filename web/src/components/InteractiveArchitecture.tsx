@@ -81,8 +81,8 @@ const NODES: Record<string, NodeDetail> = {
       "/api/catalog returns ranked matches.",
     ],
   },
-  mcp: {
-    title: "You / MCP client",
+  user: {
+    title: "You",
     lines: [
       "The consuming agent or human-facing interface.",
       "Receives fused results from all three retrieval paths.",
@@ -378,7 +378,7 @@ export default function InteractiveArchitecture() {
           </text>
         </g>
 
-        {/* ── converge pipes to MCP client ── */}
+        {/* ── converge retrieval paths to the user ── */}
         <line x1="180" y1="430" x2="180" y2="460" className={styles.pipe} />
         <line x1="450" y1="430" x2="450" y2="460" className={styles.pipe} />
         <line x1="770" y1="430" x2="770" y2="460" className={styles.pipe} />
@@ -386,18 +386,18 @@ export default function InteractiveArchitecture() {
         <line x1="540" y1="460" x2="540" y2="480" className={styles.pipe} />
         <polygon points="535,476 540,486 545,476" className={styles.pipeHead} />
 
-        {/* ── MCP client ── */}
+        {/* ── user ── */}
         <g
-          className={`${styles.userNode} ${active === "mcp" ? styles.nodeActive : ""}`}
-          onClick={handleNodeClick("mcp")}
+          className={`${styles.userNode} ${active === "user" ? styles.nodeActive : ""}`}
+          onClick={handleNodeClick("user")}
           role="button"
           tabIndex={0}
-          aria-pressed={active === "mcp"}
-          onKeyDown={handleNodeKeyDown("mcp")}
+          aria-pressed={active === "user"}
+          onKeyDown={handleNodeKeyDown("user")}
         >
           <rect x="440" y="488" width="200" height="30" rx="4" />
           <text x="540" y="508" textAnchor="middle" className={styles.userLabel}>
-            You / MCP Client
+            You
           </text>
         </g>
 

@@ -88,10 +88,10 @@
     <text class="ts" x="178" y="252" text-anchor="middle" dominant-baseline="central" style="opacity:.55">memories · entities · relationships</text>
   </g>
 
-  <!-- Qdrant -->
-  <g class="node-g c-purple" onclick="show('qdrant')">
+  <!-- LanceDB -->
+  <g class="node-g c-purple" onclick="show('lancedb')">
     <rect x="360" y="188" width="288" height="80" rx="8" stroke-width="0.5"/>
-    <text class="th" x="384" y="213" dominant-baseline="central">Qdrant</text>
+    <text class="th" x="384" y="213" dominant-baseline="central">LanceDB</text>
     <text class="ts" x="504" y="213" text-anchor="middle" dominant-baseline="central" style="opacity:.65">atlas_memories</text>
     <text class="ts" x="504" y="233" text-anchor="middle" dominant-baseline="central">Semantic index</text>
     <text class="ts" x="504" y="252" text-anchor="middle" dominant-baseline="central" style="opacity:.55">384-d vectors · cosine distance</text>
@@ -131,17 +131,17 @@
     <text class="ts" x="549" y="400" text-anchor="middle" dominant-baseline="central" style="opacity:.55">GET /api/catalog</text>
   </g>
 
-  <!-- ── converge to MCP client ── -->
+  <!-- ── converge retrieval paths to the user ── -->
   <line x1="131" y1="424" x2="131" y2="452" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="4 4"/>
   <line x1="340" y1="424" x2="340" y2="452" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="4 4"/>
   <line x1="549" y1="424" x2="549" y2="452" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="4 4"/>
   <line x1="131" y1="452" x2="549" y2="452" stroke="var(--color-border-secondary)" stroke-width="0.5" stroke-dasharray="4 4"/>
   <line class="flow-line" x1="340" y1="452" x2="340" y2="464" stroke="var(--color-border-secondary)" stroke-width="1" marker-end="url(#arr)"/>
 
-  <!-- MCP Client -->
-  <g class="node-g c-blue" onclick="show('mcp')">
+  <!-- User -->
+  <g class="node-g c-blue" onclick="show('user')">
     <rect x="236" y="464" width="208" height="46" rx="8" stroke-width="1" stroke-dasharray="5 3"/>
-    <text class="th" x="340" y="487" text-anchor="middle" dominant-baseline="central">You / MCP client</text>
+    <text class="th" x="340" y="487" text-anchor="middle" dominant-baseline="central">You</text>
   </g>
 
   <!-- footer formula -->
@@ -164,13 +164,13 @@ const data = {
   nl:        { title: 'Natural language input', l1: 'Raw text from a conversation or document.', l2: 'No schema required — extraction handles structure.', l3: '' },
   schema:    { title: 'Schema-locked extraction', l1: 'Parses natural language into typed fields.', l2: 'Enforces the cortical map schema strictly.', l3: 'Produces structured entities, triples, and ROI tags.' },
   cortical:  { title: 'Cortical map (11 regions)', l1: 'Inspired by cortical organisation of long-term memory.', l2: '11 ROIs: identity, location, time, emotion, goal…', l3: 'Each memory is tagged to one or more regions.' },
-  embedding: { title: 'Embedding (384-d vector)', l1: 'Sentence-transformer encodes the full memory text.', l2: '384 dimensions capture semantic meaning densely.', l3: 'Written to Qdrant for similarity search.' },
+  embedding: { title: 'Embedding (384-d vector)', l1: 'Sentence-transformer encodes the full memory text.', l2: '384 dimensions capture semantic meaning densely.', l3: 'Written to LanceDB for similarity search.' },
   sqlite:    { title: 'SQLite — engram.db', l1: 'Source of truth. Stores the full graph: memories,', l2: 'entities, relationships, extractions, region tags.', l3: 'Queried for structural and catalog retrieval.' },
-  qdrant:    { title: 'Qdrant — atlas_memories', l1: 'Vector store holding 384-d embeddings.', l2: 'Retrieval uses cosine distance (ANN search).', l3: 'Fast approximate nearest-neighbour at scale.' },
+  lancedb:   { title: 'LanceDB — atlas_memories', l1: 'Local vector store holding 384-d embeddings.', l2: 'Retrieval uses cosine distance (ANN search).', l3: 'Fast approximate nearest-neighbour search.' },
   semantic:  { title: 'Semantic recall', l1: 'Embed the query, find cosine-nearest vectors.', l2: 'Returns memories that mean the same thing,', l3: 'even if phrased differently. /api/memories/search' },
   structural:{ title: 'Structural links', l1: 'Find memories sharing entities or RDF triples.', l2: 'Graph traversal over SQLite relationships.', l3: 'Catches exact co-references semantic recall misses.' },
   catalog:   { title: 'Entity & catalog', l1: 'Full-text search across names, aliases, summaries.', l2: 'Useful for proper nouns and exact entity lookup.', l3: '/api/catalog returns ranked matches.' },
-  mcp:       { title: 'You / MCP client', l1: 'The consuming agent or human-facing interface.', l2: 'Receives fused results from all three retrieval paths.', l3: 'Signal fusion: 1 − ∏(1 − signal_i)' },
+  user:      { title: 'You', l1: 'The human-facing interface.', l2: 'Receives fused results from all three retrieval paths.', l3: 'Signal fusion: 1 − ∏(1 − signal_i)' },
 };
 
 const panel = document.getElementById('panel');

@@ -186,3 +186,4 @@ export function mapExtractionToRegions(extraction) {
     })
     .sort((a, b) => b.weight - a.weight || a.region.localeCompare(b.region));
 }
+

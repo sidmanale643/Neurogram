@@ -38,11 +38,11 @@ const NEUTRAL_MATERIAL = Object.freeze({
 const NEUTRAL_COLOR = new THREE.Color(NEUTRAL_MATERIAL.color);
 const REGION_FILL_OPACITY = Object.freeze({
   inactive: 0.08,
-  active: 0.22,
-  selected: 0.24,
-  hovered: 0.34,
+  active: 0.28,
+  selected: 0.48,
+  hovered: 0.58,
 });
-const SELECTED_EDGE_GLOW = 0.8;
+const SELECTED_EDGE_GLOW = 1.1;
 
 // The per-region highlight palette is the canonical REGION_COLORS map from
 // region-anchors.js (shared with node/connection placement) so a region's mesh
@@ -456,12 +456,15 @@ export class AnatomicalBrainRenderer {
   }
 
   #applyVisualState() {
-    const focusedRegion = this.selectedRegion || this.hoveredRegion || null;
+    // Hover is the immediate target. It temporarily takes visual precedence
+    // over a pinned selection, which returns when the pointer leaves.
+    const focusedRegion = this.hoveredRegion || this.selectedRegion || null;
     const anyFocus = focusedRegion != null;
 
     for (const [region, hemispheres] of this.regions) {
       const activation = this.activations.get(region) || { weight: 0 };
-      const isSelected = region === this.selectedRegion;
+      const isSelected =
+        region === this.selectedRegion && this.hoveredRegion == null;
       const isHovered = region === this.hoveredRegion;
       const isFocused = isSelected || isHovered;
       const deep = DEEP_REGIONS.has(region);
@@ -581,8 +584,8 @@ export class AnatomicalBrainRenderer {
       uniforms.uRimColor.value.copy(bright);
       uniforms.uRimIntensity.value = isSelected
         ? SELECTED_EDGE_GLOW
-        : 0.62;
-      uniforms.uEdgeBoost.value = 1.18;
+        : 0.92;
+      uniforms.uEdgeBoost.value = 1.28;
     } else if (active) {
       uniforms.uRimColor.value.copy(base);
       uniforms.uRimIntensity.value = 0.08 + displayWeight * 0.14;
@@ -610,9 +613,9 @@ export class AnatomicalBrainRenderer {
     // Dimming: when a region holds focus, the rest of the brain fades to
     // roughly 20-30% intensity but stays anatomically legible.
     if (anyFocus && !isFocused && !active) {
-      uniforms.uDim.value = 0.24;
+      uniforms.uDim.value = 0.18;
     } else if (anyFocus && !isFocused && active) {
-      uniforms.uDim.value = 0.45;
+      uniforms.uDim.value = 0.32;
     } else {
       uniforms.uDim.value = 1;
     }

@@ -28,7 +28,7 @@ const SCAFFOLD = `
           <div class="source-filter" role="group" aria-label="Filter memories by source">
             <button class="filter-button active" data-filter="all" type="button" aria-pressed="true">All</button>
             <button class="filter-button" data-filter="ui" type="button" aria-pressed="false">User</button>
-            <button class="filter-button" data-filter="mcp" type="button" aria-pressed="false">Agent</button>
+            <button class="filter-button" data-filter="cli" type="button" aria-pressed="false">CLI</button>
           </div>
           <button class="text-button" id="clearSelectionButton" type="button" hidden>Clear selection</button>
         </div>

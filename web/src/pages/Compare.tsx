@@ -229,7 +229,7 @@ function MemoryColumn({ label, memory }: { label: string; memory: Memory }) {
         <dt>Type</dt>
         <dd>{capitalize(memory.type)}</dd>
         <dt>Source</dt>
-        <dd>{memory.source === "mcp" ? "Agent" : "User"}</dd>
+        <dd>{memory.source === "ui" ? "User" : memory.source}</dd>
         <dt>Confidence</dt>
         <dd>{formatOptionalPercent(memory.confidence)}</dd>
         <dt>Ingested</dt>

@@ -188,7 +188,7 @@
   pointer-events: none;
 }
 
-/* ---- user / MCP node ---- */
+/* ---- user node ---- */
 .userNode {
   cursor: pointer;
   transition: opacity 0.15s ease;

@@ -35,18 +35,6 @@ const EXTRACT_REGIONS: ReadonlyArray<{ region: string; weight: number }> = [
   { region: "Prefrontal cortex", weight: 0.16 },
 ];
 
-const MCP_TOOLS: ReadonlyArray<{ name: string; note: string }> = [
-  { name: "add_memory", note: "write a moment" },
-  { name: "search_memories", note: "semantic recall" },
-  { name: "get_related_memories", note: "follow a thread" },
-  { name: "find_entities", note: "look someone up" },
-  { name: "get_entity_memories", note: "everything about X" },
-  { name: "get_memory", note: "full record" },
-  { name: "list_memories", note: "browse recent" },
-  { name: "update_memory_summary", note: "revise" },
-  { name: "delete_memory", note: "forget" },
-];
-
 const PRINCIPLES: ReadonlyArray<{ index: string; term: string; body: string }> = [
   {
     index: "01",
@@ -81,11 +69,11 @@ const FAQS: ReadonlyArray<{ q: string; a: string }> = [
   },
   {
     q: "How is this different from ChatGPT's memory?",
-    a: "ChatGPT keeps a short, opaque summary it manages for you. Atlas keeps the full record — every entity, relationship and region — under your control, queryable by meaning, by association or by name, and shareable with any MCP-capable assistant.",
+    a: "ChatGPT keeps a short, opaque summary it manages for you. Atlas keeps the full record — every entity, relationship and region — under your control and queryable by meaning, association or name.",
   },
   {
     q: "What do I actually need to run it?",
-    a: "A local Node server, a SQLite file and a local LanceDB directory — all of which you keep. Bring your own LLM key for the extraction step. No Atlas cloud account or telemetry.",
+    a: "A local Node server, a SQLite file and a local LanceDB directory — all of which you keep. Bring your own LLM key for the extraction step. No account or telemetry.",
   },
   {
     q: "Is the neuroscience literal?",
@@ -181,7 +169,6 @@ export default function Landing() {
         <nav className={styles.topnav} aria-label="Primary">
           <motion.a href="/how-it-works" variants={fadeUp}>How it works</motion.a>
           <motion.a href="#architecture" variants={fadeUp}>Architecture</motion.a>
-          <motion.a href="#mcp" variants={fadeUp}>Connect</motion.a>
           <motion.a href="#science" variants={fadeUp}>Science</motion.a>
           <motion.a href="https://github.com/sidmanale643/Atlas" target="_blank" rel="noopener noreferrer" variants={fadeUp}>GitHub</motion.a>
           <motion.div className={styles.authControls} variants={fadeUp}>
@@ -345,8 +332,7 @@ export default function Landing() {
             <p>
               A moment is captured once, then persisted to a relational graph and a
               vector index as a rebuildable projection — so it can be recalled by meaning, by
-              association, or by name. A Node server orchestrates the write; an MCP
-              server exposes it to agents.
+              association, or by name. A Node server orchestrates the write.
             </p>
           </div>
 
@@ -358,72 +344,6 @@ export default function Landing() {
             <a href="/atlas">Atlas</a>, <a href="/memories">Memories</a>,{" "}
             <a href="/graph">Graph</a>.
           </p>
-        </section>
-
-        <hr className="nrg-divider" />
-
-        {/* ============================================================= MCP */}
-        <section className={styles.section} id="mcp">
-          <div className={styles.mcp}>
-            <div className={styles.mcpCopy}>
-              <span className="rule-label">model context protocol</span>
-              <h2>Give your agent a hippocampus.</h2>
-              <p>
-                Atlas ships an MCP server. Point any client — Claude among them
-                — at it, and your assistant writes to and recalls from the same
-                atlas you explore, persisting memory across every session.
-              </p>
-              <p className={styles.mcpFine}>
-                Reads are safe by default — <code>delete_memory</code> is the only
-                destructive call, and it confirms first.
-              </p>
-              <div className={styles.mcpInstall}>
-                <span className={styles.mcpInstallLabel}>Quick start</span>
-                <pre className={styles.mcpInstallCode}><code>{"npm i -g atlas-mcp\nnpx atlas-mcp"}</code></pre>
-              </div>
-            </div>
-
-            <div className={styles.mcpRight}>
-              <div className={styles.mcpTerminal}>
-                <div className={styles.mcpBar} aria-hidden="true">
-                  <span className={styles.mcpName}>claude_desktop_config.json</span>
-                </div>
-                <pre className={styles.mcpCode}>
-                  <code>
-                    {"{\n"}
-                    {"  "}
-                    <span className={styles.tokK}>"mcpServers"</span>
-                    {": {\n"}
-                    {"    "}
-                    <span className={styles.tokK}>"atlas"</span>
-                    {": {\n"}
-                    {"      "}
-                    <span className={styles.tokK}>"command"</span>
-                    {": "}
-                    <span className={styles.tokS}>"npx"</span>
-                    {",\n"}
-                    {"      "}
-                    <span className={styles.tokK}>"args"</span>
-                    {": ["}
-                    <span className={styles.tokS}>"atlas-mcp"</span>
-                    {"]\n"}
-                    {"    }\n"}
-                    {"  }\n"}
-                    {"}"}
-                  </code>
-                </pre>
-              </div>
-
-              <ul className={styles.mcpTools}>
-                {MCP_TOOLS.map((t) => (
-                  <li key={t.name}>
-                    <code>{t.name}</code>
-                    <span>{t.note}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
         </section>
 
         <hr className="nrg-divider" />
